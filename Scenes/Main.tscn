@@ -1,15 +1,22 @@
 [gd_scene format=3 uid="uid://cy1v1vp2iu5tn"]
 
 [ext_resource type="Script" uid="uid://kt0eglf235ac" path="res://Scripts/CardManager.gd" id="1_idj7w"]
-[ext_resource type="PackedScene" uid="uid://6601kjsagc0u" path="res://Scenes/Card.tscn" id="1_r150o"]
+[ext_resource type="PackedScene" uid="uid://tkdbkbapeks1" path="res://Scenes/CardSlot.tscn" id="3_kln2b"]
+[ext_resource type="Script" uid="uid://qvac5j38kmo7" path="res://Scripts/PlayerHand.gd" id="3_rgh2o"]
 
 [node name="Main" type="Node2D" unique_id=719695658]
 
-[node name="Card Manager" type="Node2D" parent="." unique_id=1354121935]
+[node name="CardManager" type="Node2D" parent="." unique_id=1354121935]
 script = ExtResource("1_idj7w")
 
-[node name="Card" parent="Card Manager" unique_id=1572401453 instance=ExtResource("1_r150o")]
-position = Vector2(368, 288)
+[node name="CardSlot" parent="." unique_id=1853081599 instance=ExtResource("3_kln2b")]
+position = Vector2(448, 232)
 
-[node name="Card2" parent="Card Manager" unique_id=435993588 instance=ExtResource("1_r150o")]
-position = Vector2(648, 296)
+[node name="CardSlot2" parent="." unique_id=1328071092 instance=ExtResource("3_kln2b")]
+position = Vector2(448, 104)
+
+[node name="CardSlot3" parent="." unique_id=83325319 instance=ExtResource("3_kln2b")]
+position = Vector2(448, 360)
+
+[node name="PlayerHand" type="Node2D" parent="." unique_id=1070980866]
+script = ExtResource("3_rgh2o")

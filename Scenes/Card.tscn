@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6601kjsagc0u"]
 
 [ext_resource type="Script" uid="uid://dmqeibbrgu7xi" path="res://Scripts/Card.gd" id="1_kphy1"]
-[ext_resource type="Texture2D" uid="uid://cvyidplcpyrlt" path="res://Assets/Sprites/Card/CardArt.png" id="2_3m7nw"]
+[ext_resource type="Texture2D" uid="uid://bc4evleofr02c" path="res://Assets/Sprites/Card/Unit.png" id="2_3m7nw"]
 [ext_resource type="Texture2D" uid="uid://dnd2n64sf2xdh" path="res://Assets/Sprites/Card/BaseCard.png" id="2_h8wm0"]
 [ext_resource type="FontFile" uid="uid://0uiv3bv3xgmf" path="res://Pixellari.ttf" id="3_wejov"]
 
@@ -12,10 +12,10 @@ size = Vector2(128, 176)
 script = ExtResource("1_kphy1")
 
 [node name="CardArt" type="Sprite2D" parent="." unique_id=481652345]
-position = Vector2(0, -32)
+position = Vector2(0, -24)
 texture = ExtResource("2_3m7nw")
 region_enabled = true
-region_rect = Rect2(21, 21, 118, 103)
+region_rect = Rect2(0, 0, 96, 96)
 
 [node name="CardBase" type="Sprite2D" parent="." unique_id=1139755581]
 texture = ExtResource("2_h8wm0")
@@ -87,6 +87,7 @@ autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1360293978]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=748825727]
 shape = SubResource("RectangleShape2D_wvhbo")
