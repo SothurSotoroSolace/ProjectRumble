@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://6601kjsagc0u"]
+
+[ext_resource type="Script" uid="uid://dmqeibbrgu7xi" path="res://Scripts/Card.gd" id="1_kphy1"]
+[ext_resource type="Texture2D" uid="uid://cvyidplcpyrlt" path="res://Assets/Sprites/Card/CardArt.png" id="2_3m7nw"]
+[ext_resource type="Texture2D" uid="uid://dnd2n64sf2xdh" path="res://Assets/Sprites/Card/BaseCard.png" id="2_h8wm0"]
+[ext_resource type="FontFile" uid="uid://0uiv3bv3xgmf" path="res://Pixellari.ttf" id="3_wejov"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
+size = Vector2(128, 176)
+
+[node name="Card" type="Node2D" unique_id=1572401453]
+script = ExtResource("1_kphy1")
+
+[node name="CardArt" type="Sprite2D" parent="." unique_id=481652345]
+position = Vector2(0, -32)
+texture = ExtResource("2_3m7nw")
+region_enabled = true
+region_rect = Rect2(21, 21, 118, 103)
+
+[node name="CardBase" type="Sprite2D" parent="." unique_id=1139755581]
+texture = ExtResource("2_h8wm0")
+region_enabled = true
+region_rect = Rect2(16, 16, 128, 176)
+
+[node name="CardName" type="Label" parent="." unique_id=2085180145]
+offset_left = -57.0
+offset_top = -79.0
+offset_right = 45.0
+offset_bottom = -63.0
+theme_override_fonts/font = ExtResource("3_wejov")
+theme_override_font_sizes/font_size = 10
+text = "Name"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CardCost" type="Label" parent="." unique_id=1484932074]
+offset_left = 39.0
+offset_top = -79.0
+offset_right = 55.0
+offset_bottom = -63.0
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("3_wejov")
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CardDamage" type="Label" parent="." unique_id=1791481776]
+offset_left = -59.0
+offset_top = -2.0
+offset_right = -43.0
+offset_bottom = 14.0
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("3_wejov")
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CardHealth" type="Label" parent="." unique_id=109747846]
+offset_left = 42.0
+offset_top = -2.0
+offset_right = 58.0
+offset_bottom = 14.0
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("3_wejov")
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CardDescription" type="Label" parent="." unique_id=1096796298]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -54.0
+offset_top = 25.0
+offset_right = 54.0
+offset_bottom = 78.0
+theme_override_fonts/font = ExtResource("3_wejov")
+theme_override_font_sizes/font_size = 8
+text = "Description"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1360293978]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=748825727]
+shape = SubResource("RectangleShape2D_wvhbo")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
